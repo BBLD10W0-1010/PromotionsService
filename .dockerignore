@@ -1,0 +1,7 @@
+.git
+.cache
+work
+outputs
+**/bin
+**/obj
+**/TestResults

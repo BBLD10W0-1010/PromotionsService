@@ -1,0 +1,29 @@
+name: promotions-lab
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: promotions
+      POSTGRES_USER: promotions
+      POSTGRES_PASSWORD: local-demo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U promotions -d promotions"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  api:
+    image: promotions-service:1.0
+    build: .
+    environment:
+      ConnectionStrings__Promotions: Host=db;Database=promotions;Username=promotions;Password=local-demo
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5180:8080"
+volumes:
+  pgdata: {}

@@ -1,0 +1,12 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY Directory.Build.props .
+COPY src/ src/
+RUN dotnet publish src/Promotions -c Release -o /publish -p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /publish .
+USER $APP_UID
+EXPOSE 8080 8081
+ENTRYPOINT ["dotnet", "Promotions.dll"]
