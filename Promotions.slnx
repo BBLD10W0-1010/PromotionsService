@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="src/Promotions/Promotions.csproj" />
+  <Project Path="tests/Promotions.Tests/Promotions.Tests.csproj" />
 </Solution>
