@@ -23,6 +23,8 @@ public static class HttpApi
         });
         api.MapGet("/codes/{code}", async (string code, DiscountStore store, CancellationToken ct) =>
             await store.GetAsync(code, ct) ?? throw new DomainError("code_not_found", 404));
+        api.MapGet("/purchases/{id:guid}", async (Guid id, DiscountStore store, CancellationToken ct) =>
+            await store.DecisionAsync(id, ct) ?? throw new DomainError("decision_not_found", 404));
         api.MapPost("/quotes", async (Basket basket, DiscountStore store, CancellationToken ct) =>
         {
             var quote = await store.PreviewAsync(basket, ct);
