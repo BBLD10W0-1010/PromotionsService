@@ -1,0 +1,114 @@
+{
+  "utc": "2026-12-27T12:01:01.727182+00:00",
+  "clients": 12,
+  "seconds": 6,
+  "rows": 180000,
+  "warmup_seconds": 2,
+  "runs": {
+    "baseline": [
+      {
+        "requests": 2202,
+        "elapsed_s": 6.014,
+        "rps": 366.17,
+        "p95_ms": 54.69,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "requests": 2168,
+        "elapsed_s": 6.017,
+        "rps": 360.29,
+        "p95_ms": 60.28,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "requests": 2087,
+        "elapsed_s": 6.022,
+        "rps": 346.56,
+        "p95_ms": 57.46,
+        "errors": 0,
+        "error_pct": 0.0
+      }
+    ],
+    "indexed": [
+      {
+        "requests": 26317,
+        "elapsed_s": 6.005,
+        "rps": 4382.7,
+        "p95_ms": 4.64,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "requests": 30776,
+        "elapsed_s": 6.002,
+        "rps": 5127.63,
+        "p95_ms": 3.67,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "requests": 29884,
+        "elapsed_s": 6.003,
+        "rps": 4978.38,
+        "p95_ms": 3.91,
+        "errors": 0,
+        "error_pct": 0.0
+      }
+    ]
+  },
+  "median": {
+    "baseline": {
+      "rps": 360.29,
+      "p95_ms": 57.46,
+      "error_pct": 0.0
+    },
+    "indexed": {
+      "rps": 4978.38,
+      "p95_ms": 3.91,
+      "error_pct": 0.0
+    }
+  },
+  "plans": {
+    "baseline": [
+      "Finalize GroupAggregate  (cost=4933.15..4934.52 rows=15 width=20) (actual time=5.840..7.668 rows=1 loops=1)",
+      "  Group Key: category_id",
+      "  Buffers: shared hit=1719",
+      "  ->  Gather Merge  (cost=4933.15..4934.32 rows=9 width=20) (actual time=5.836..7.664 rows=2 loops=1)",
+      "        Workers Planned: 1",
+      "        Workers Launched: 1",
+      "        Buffers: shared hit=1719",
+      "        ->  Partial GroupAggregate  (cost=3933.14..3933.30 rows=9 width=20) (actual time=4.111..4.112 rows=1 loops=2)",
+      "              Group Key: category_id",
+      "              Buffers: shared hit=1719",
+      "              ->  Sort  (cost=3933.14..3933.17 rows=9 width=20) (actual time=4.105..4.106 rows=8 loops=2)",
+      "                    Sort Key: category_id",
+      "                    Sort Method: quicksort  Memory: 25kB",
+      "                    Buffers: shared hit=1719",
+      "                    Worker 0:  Sort Method: quicksort  Memory: 25kB",
+      "                    ->  Parallel Seq Scan on campaigns  (cost=0.00..3933.00 rows=9 width=20) (actual time=0.137..4.018 rows=8 loops=2)",
+      "                          Filter: ((category_id = ANY ('{00000000-0000-0000-0000-000000000001}'::uuid[])) AND (starts_at <= now()) AND (ends_at > now()))",
+      "                          Rows Removed by Filter: 89992",
+      "                          Buffers: shared hit=1683",
+      "Planning:",
+      "  Buffers: shared hit=82",
+      "Planning Time: 0.497 ms",
+      "Execution Time: 7.736 ms"
+    ],
+    "indexed": [
+      "GroupAggregate  (cost=0.42..5.06 rows=15 width=20) (actual time=0.043..0.044 rows=1 loops=1)",
+      "  Group Key: category_id",
+      "  Buffers: shared hit=1 read=3",
+      "  ->  Index Only Scan using campaigns_by_category on campaigns  (cost=0.42..4.83 rows=15 width=20) (actual time=0.037..0.038 rows=15 loops=1)",
+      "        Index Cond: (category_id = ANY ('{00000000-0000-0000-0000-000000000001}'::uuid[]))",
+      "        Filter: ((starts_at <= now()) AND (ends_at > now()))",
+      "        Heap Fetches: 0",
+      "        Buffers: shared hit=1 read=3",
+      "Planning:",
+      "  Buffers: shared hit=108 read=1",
+      "Planning Time: 0.578 ms",
+      "Execution Time: 0.123 ms"
+    ]
+  }
+}
